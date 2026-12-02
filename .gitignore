@@ -1,0 +1,21 @@
+target/
+*.itch
+*.itch.partial
+*.manifest.json.tmp
+
+# Caches
+__pycache__/
+*.pyc
+.mypy_cache/
+
+# Run logs
+*.log
+logs/
+
+# Data: never commit (Nasdaq ITCH and CRSP/WRDS are licensed)
+*.npz
+*.npy
+*.parquet
+*.csv
+*.csv.gz
+*.zip

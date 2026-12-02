@@ -1,0 +1,21 @@
+[package]
+name = "itch-book"
+version = "0.2.0"
+edition = "2021"
+description = "WP2: order-book reconstruction, BBO, 1-second mids and QQQ trade tape from filtered ITCH 5.0 (580 project)"
+build = "build.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", default-features = false, features = ["std", "derive", "help", "usage", "error-context", "suggestions"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Low-level Parquet API only (no arrow, no C codecs): the GNU toolchain here has
+# no gcc or dlltool, so every dependency must be pure Rust.
+parquet = { version = "53", default-features = false, features = ["snap"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+debug = false

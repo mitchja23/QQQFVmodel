@@ -1,0 +1,6 @@
+# getrandom 0.3 (via parquet -> ahash) links bcryptprimitives with raw-dylib by
+# default, which needs dlltool.exe; the GNU toolchain here has none. The
+# windows_legacy backend uses RtlGenRandom from advapi32 with an ordinary import
+# library instead. Only hash seeding uses it; nothing here needs crypto RNG.
+[build]
+rustflags = ['--cfg', 'getrandom_backend="windows_legacy"']

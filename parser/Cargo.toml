@@ -1,0 +1,20 @@
+[package]
+name = "itch-filter"
+version = "0.1.0"
+edition = "2021"
+description = "WP1: streaming Nasdaq TotalView-ITCH 5.0 filtering parser (580 project)"
+build = "build.rs"
+
+[dependencies]
+anyhow = "1"
+# No "color" feature: it pulls in windows-sys, which needs dlltool on PATH
+# under the GNU Windows toolchain.
+clap = { version = "4", default-features = false, features = ["std", "derive", "help", "usage", "error-context", "suggestions"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+debug = false

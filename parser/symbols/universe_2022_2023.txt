@@ -1,0 +1,154 @@
+# First-pass filter universe (brief Section 5: "filter a generous superset").
+# Every name believed to be a Nasdaq-100 member at some point in 2022-2023,
+# plus QQQ/QQQM and recent ex-members. Extra names cost almost nothing;
+# a missing name means re-reading raw files, so err on the side of including.
+#
+# STATUS (2026-11-13): 2022 is VERIFIED. Every holding in QQQ's N-PORT filings for
+# 2021-12-31, 2022-03-31, 2022-06-30, 2022-09-30 and 2022-12-31 (ref\qqq_nport\)
+# is on this list. The 2022 index changes (ODFL, CEG, AZN, ENPH, the Dec 2022
+# reconstitution) all appear in those filings. RIVN was missing and was added.
+# 2023 is VERIFIED (2026-11-22) against the 2023-03-31, 06-30, 09-30 and 12-31 filings
+# (EDGAR primary_doc.xml; 2023 entries GEHC, ON, TTD, CDW, CCEP, DASH, MDB, ROP, SPLK,
+# TTWO are all here). FI added: Fiserv's ticker from 2023-06-07 (was FISV), in case
+# it was still in the index after the change.
+# The parser's manifest lists symbols not found in each day's directory, which
+# is expected for names that were not yet listed or had been delisted that day.
+#
+# Ticker notes: Facebook is FB until June 2022, META afterwards (in Jan 2022
+# "META" is an unrelated ETF; keeping it is harmless). Locate codes are per day
+# and are read from each file's R messages; nothing here is hard-coded.
+
+# ETFs
+QQQ
+QQQM
+
+# Constituents (2022-2023, alphabetical)
+AAPL
+ABNB
+ADBE
+ADI
+ADP
+ADSK
+AEP
+ALGN
+AMAT
+AMD
+AMGN
+AMZN
+ANSS
+ASML
+ATVI
+AVGO
+AZN
+BIDU
+BIIB
+BKNG
+BKR
+CCEP
+CDNS
+CDW
+CEG
+CERN
+CHKP
+CHTR
+CMCSA
+COST
+CPRT
+CRWD
+CSCO
+CSGP
+CSX
+CTAS
+CTSH
+DASH
+DDOG
+DLTR
+DOCU
+DXCM
+EA
+EBAY
+ENPH
+EXC
+FANG
+FAST
+FB
+FI
+FISV
+FOX
+FOXA
+FTNT
+GEHC
+GFS
+GILD
+GOOG
+GOOGL
+HON
+IDXX
+ILMN
+INCY
+INTC
+INTU
+ISRG
+JD
+KDP
+KHC
+KLAC
+LCID
+LIN
+LRCX
+LULU
+MAR
+MCHP
+MDB
+MDLZ
+MELI
+META
+MNST
+MRNA
+MRVL
+MSFT
+MTCH
+MU
+NFLX
+NTES
+NVDA
+NXPI
+ODFL
+OKTA
+ON
+ORLY
+PANW
+PAYX
+PCAR
+PDD
+PEP
+PTON
+PYPL
+QCOM
+REGN
+ROP
+RIVN
+ROST
+SBUX
+SGEN
+SIRI
+SNPS
+SPLK
+SWKS
+TCOM
+TEAM
+TMUS
+TSLA
+TTD
+TTWO
+TXN
+VRSK
+VRSN
+VRTX
+WBA
+WBD
+WDAY
+XEL
+XLNX
+ZM
+ZS
